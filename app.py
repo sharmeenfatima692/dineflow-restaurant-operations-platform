@@ -24,7 +24,13 @@ except ImportError:
 # ==================================================
 
 load_dotenv()
+def get_setting(name, default=""):
+    try:
+        value = st.secrets.get(name, default)
+    except Exception:
+        value = default
 
+    return os.getenv(name) or value
 st.set_page_config(
     page_title="Aladdin Restaurant",
     page_icon="🍽️",
@@ -189,17 +195,17 @@ a {
 
 </style>
 """, unsafe_allow_html=True)
-
-
-SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_URL = get_setting("SUPABASE_URL")
 
 SUPABASE_KEY = (
-    os.getenv("SUPABASE_SECRET_KEY")
-    or os.getenv("SUPABASE_SERVICE_ROLE_KEY")
-    or os.getenv("SUPABASE_KEY")
+    get_setting("SUPABASE_SECRET_KEY")
+    or get_setting("SUPABASE_SERVICE_ROLE_KEY")
+    or get_setting("SUPABASE_KEY")
 )
 
-OWNER_PIN = os.getenv("OWNER_MASTER_PIN", "")
+OWNER_PIN = get_setting("OWNER_PIN") or get_setting("OWNER_MASTER_PIN")
+
+OWNER_PIN = get_setting("OWNER_PIN") or get_setting("OWNER_MASTER_PIN")
 STAFF_COMMON_PIN = os.getenv("STAFF_COMMON_PIN", "").strip()
 
 WA_TOKEN = os.getenv("WHATSAPP_ACCESS_TOKEN", "")
